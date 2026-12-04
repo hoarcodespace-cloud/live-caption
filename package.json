@@ -1,0 +1,54 @@
+{
+  "name": "live-caption",
+  "productName": "Live Caption",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Desktop live captions using Deepgram streaming speech to text.",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/caption-model.test.js test/pcm.test.js && electron test/ui-check.cjs",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.sekai.livecaption",
+    "productName": "Live Caption",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "src/**/*",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "electron/win-frame.exe",
+        "to": "win-frame.exe"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Live Caption",
+      "artifactName": "Live Caption Setup.exe"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.3"
+  },
+  "devDependencies": {
+    "electron": "^35.7.5",
+    "electron-builder": "^26.15.3"
+  }
+}
